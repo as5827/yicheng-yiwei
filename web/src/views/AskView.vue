@@ -87,7 +87,7 @@ onMounted(() => {
   <div class="page ask">
     <header class="head">
       <div>
-        <h1 class="head__title">问河南</h1>
+        <h1 class="head__title">问牌牌</h1>
         <p class="head__sub">只答河南的事 · 有出处</p>
       </div>
       <button class="ghost" aria-label="新对话" @click="resetChat">
@@ -103,7 +103,7 @@ onMounted(() => {
 
     <div ref="scroller" class="thread scroll-y">
       <div v-for="m in askStore.messages" :key="m.id" class="msg" :class="`msg--${m.role}`">
-        <div v-if="m.role === 'ai'" class="avatar">味</div>
+        <div v-if="m.role === 'ai'" class="avatar">牌</div>
 
         <div class="bubble-wrap">
           <div
@@ -147,7 +147,7 @@ onMounted(() => {
       </div>
 
       <div v-if="pending" class="msg msg--ai">
-        <div class="avatar">味</div>
+        <div class="avatar">牌</div>
         <div class="bubble-wrap">
           <div class="bubble typing">
             <span /><span /><span />

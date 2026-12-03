@@ -19,6 +19,8 @@ const sheet = ref<'none' | 'collections' | 'history' | 'chats'>('none')
 const collected = ref<ArticleListItem[]>([])
 const loadingSheet = ref(false)
 
+const offline = import.meta.env.VITE_EMBEDDED === '1'
+
 const stats = computed(() => [
   { n: String(user.collectionCount), label: '收藏' },
   { n: String(user.historyCount), label: '浏览' },
@@ -120,6 +122,7 @@ onMounted(() => user.init())
       </li>
     </ul>
 
+    <p v-if="offline" class="offline">离线演示包 · 数据打包在应用内</p>
     <p class="foot">一城一味 v0.2.0 · 演示版</p>
     <p class="foot foot--dim">内容仅限河南省 · 资料经人工审核</p>
 
@@ -162,7 +165,7 @@ onMounted(() => user.init())
         <li v-for="q in questions" :key="q.id" class="sheetrow" @click="sheet = 'none'; router.push('/ask')">
           <div>
             <p class="sheetrow__title">{{ q.text }}</p>
-            <p class="sheetrow__sub">问河南</p>
+            <p class="sheetrow__sub">问牌牌</p>
           </div>
         </li>
       </ul>
@@ -314,6 +317,14 @@ onMounted(() => user.init())
 }
 .cell__arrow {
   color: var(--line);
+}
+
+.offline {
+  margin: 18px 18px 0;
+  text-align: center;
+  font-size: 10.5px;
+  color: var(--celadon);
+  letter-spacing: 0.04em;
 }
 
 .foot {

@@ -8,9 +8,14 @@
     "dev": "vite",
     "build": "vite build",
     "inline": "node build-inline.mjs",
-    "preview": "vite preview --port 5178"
+    "preview": "vite preview --port 5178",
+    "build:apk": "vite build --mode apk && cap sync android",
+    "apk": "npm run build:apk && cd android && gradlew.bat assembleDebug"
   },
   "dependencies": {
+    "@capacitor/android": "^7.6.11",
+    "@capacitor/cli": "^7.6.11",
+    "@capacitor/core": "^7.6.11",
     "pinia": "^2.3.0",
     "vue": "^3.5.13",
     "vue-router": "^4.5.0"

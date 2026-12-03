@@ -23,7 +23,7 @@ export const useAskStore = defineStore('ask', () => {
     {
       id: nextId(),
       role: 'ai',
-      text: '我是河南文化导览助手。只回答与河南有关的问题，资料不足时我会直接说不知道，不编造。'
+      text: '我是牌牌，河南文化导览助手。只回答与河南有关的问题，资料不足时我会直接说不知道，不编造。'
     }
   ])
   const sending = ref(false)

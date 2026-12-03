@@ -27,7 +27,7 @@
 | --- | --- |
 | 首页 | 当前城市的统计、分类筛选、今日一味、城中事列表（全部走接口） |
 | 城市导览 | 郑州／驻马店切换、城市简介、景点、半日路线时间轴 |
-| 问河南 | 检索作答 + 「依据 N 条」来源卡片；资料不足拒答；跨省提问拒答；限流提示 |
+| 问牌牌 | 检索作答 + 「依据 N 条」来源卡片；资料不足拒答；跨省提问拒答；限流提示 |
 | 我的 | 收藏、浏览记录（写入后端，刷新还在）、本会话问答历史 |
 | 文章详情 | 图文正文、引文、小提示、收藏落库、相关推荐、问 AI 这段 |
 
@@ -159,6 +159,37 @@ selectionSource     // 'location' | 'manual' | 'default'
 
 `/ai/chat` 单用户 60 秒内超过 5 次返回 `42901`，前端 Toast 提示并保留输入内容。
 业务错误一律走同一套响应包，`traceId` 可从响应头 `x-trace-id` 对照日志。
+
+---
+
+## 打包成 APK（手机预览）
+
+`web/android/` 是 Capacitor 生成的 Android 工程。APK 走**离线演示模式**：
+构建时用 `--mode apk` 注入 `VITE_EMBEDDED=1`，接口由 `web/src/embedded/api.ts` 在 WebView 内拦截，
+**装到手机上不依赖电脑、也不依赖后端**，数据全部打包在应用里（「我的」页会显示"离线演示包"）。
+
+```bash
+cd web
+npm run build:apk                       # vite build --mode apk && cap sync android
+cd android && ./gradlew assembleDebug   # 产物：app/build/outputs/apk/debug/app-debug.apk
+```
+
+一条命令：
+
+```bash
+npm run apk --workspace @ycyw/web       # build + sync + assembleDebug（Windows 用 gradlew.bat）
+```
+
+前置条件与注意：
+
+- JDK 17+、Android SDK（platform 35、build-tools 35 或 34）
+- `web/android/local.properties` 写 `sdk.dir=<SDK 路径>`（已 gitignore）
+- Gradle 8.11.1 由 wrapper 自动下载；国内网络慢可用 `scripts/gradle-mirror.init.gradle`
+  走阿里云镜像：`gradlew -I ../../scripts/gradle-mirror.init.gradle assembleDebug`
+- 演示包是 debug 签名，手机上需要允许"安装未知来源应用"
+- 离线壳只用于演示；正式版请去掉 `web/src/embedded/` 并让 APK 指向线上接口
+
+当前构建出来的包：`一城一味-demo-v0.2.0.apk`（约 4 MB，minSdk 23 / targetSdk 35）
 
 ---
 

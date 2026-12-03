@@ -27,7 +27,7 @@ src/
 │  ├─ city.ts         城市上下文：四个字段 + 四条规则 + 本地持久化
 │  ├─ ask.ts          会话、发送状态、三种回答状态
 │  └─ user.ts         游客身份、收藏、浏览记录
-├─ views/             首页 / 城市导览 / 问河南 / 我的 / 文章详情
+├─ views/             首页 / 城市导览 / 问牌牌 / 我的 / 文章详情
 ├─ components/        SIcon、Illo（手绘 SVG）、三态、底部面板、Toast、导航
 ├─ composables/       toast
 └─ styles/            tokens.scss（设计令牌）、base.scss

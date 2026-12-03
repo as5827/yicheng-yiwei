@@ -57,7 +57,7 @@ export class AiService {
     if (off) {
       return {
         conversationId,
-        answer: `资料里只收了河南的内容，「${off}」不在范围内，我不做跨省对比。如果你想问河南本地的对应内容，我可以接着查。`,
+        answer: `资料里只收了河南的内容，「${off}」不在范围内，我不做跨省对比。如果你想了解河南本地的对应内容，我可以接着查。`,
         sources: [],
         state: 'offscope',
         debug: { hits: 0, ms: Date.now() - started }

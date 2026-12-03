@@ -1,0 +1,28 @@
+// 一城一味 · Gradle 国内镜像初始化脚本
+// 放到 %USERPROFILE%\.gradle\init.gradle，或在构建时用 -I 指定。
+// 目的：让 AGP / androidx 的依赖优先从阿里云镜像拉，避免直连 maven.google.com 太慢。
+// init 脚本先于工程构建脚本执行，所以这里声明的仓库会排在工程里 google() 之前。
+
+def mirrors = [
+    'https://maven.aliyun.com/repository/google',
+    'https://maven.aliyun.com/repository/public',
+    'https://maven.aliyun.com/repository/gradle-plugin'
+]
+
+settingsEvaluated { settings ->
+    settings.pluginManagement.repositories {
+        mirrors.each { m -> maven { url m } }
+        gradlePluginPortal()
+        google()
+        mavenCentral()
+    }
+}
+
+allprojects {
+    buildscript.repositories {
+        mirrors.each { m -> maven { url m } }
+    }
+    repositories {
+        mirrors.each { m -> maven { url m } }
+    }
+}

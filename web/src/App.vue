@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted } from 'vue'
+import { Capacitor } from '@capacitor/core'
 import { useRoute } from 'vue-router'
 import STabBar from './components/STabBar.vue'
 import SToast from './components/SToast.vue'
@@ -10,6 +11,8 @@ import { toast } from './composables/toast'
 
 const route = useRoute()
 const showTab = computed(() => !!route.meta.tab)
+// 装进 APK 后由系统状态栏负责，避免出现两条状态栏
+const native = Capacitor.isNativePlatform()
 
 const cityStore = useCityStore()
 const userStore = useUserStore()
@@ -46,7 +49,7 @@ onMounted(async () => {
     <div class="device">
       <!-- 演示用状态栏，仅用于让浏览器里看起来像一台手机；
            真机（小程序 / H5）由系统提供，实现时删掉这一层即可 -->
-      <div class="statusbar">
+      <div v-if="!native" class="statusbar">
         <span>9:41</span>
         <span class="statusbar__icons">
           <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor">
@@ -90,6 +93,7 @@ onMounted(async () => {
   display: flex;
   flex-direction: column;
   width: min(390px, 100vw);
+  height: min(844px, 100vh);
   height: min(844px, 100dvh);
   background: var(--paper);
   overflow: hidden;

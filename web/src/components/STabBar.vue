@@ -8,7 +8,7 @@ const router = useRouter()
 const tabs = [
   { key: 'home', label: '首页', icon: 'home', to: '/home' },
   { key: 'city', label: '城市', icon: 'city', to: '/city' },
-  { key: 'ask', label: '问河南', icon: 'ask', to: '/ask' },
+  { key: 'ask', label: '问牌牌', icon: 'ask', to: '/ask' },
   { key: 'me', label: '我的', icon: 'me', to: '/me' }
 ]
 
