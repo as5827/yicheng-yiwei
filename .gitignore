@@ -1,0 +1,25 @@
+# deps
+node_modules/
+.pnpm-store/
+
+# build
+dist/
+*.tsbuildinfo
+
+# 演示数据落盘（收藏 / 浏览记录）
+api/.data/
+
+# 截图与浏览器临时目录
+shots/
+.edge-*/
+*.log
+
+# env
+.env
+.env.local
+
+# os / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

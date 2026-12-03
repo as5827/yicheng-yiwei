@@ -1,0 +1,68 @@
+/* ==========================================================================
+   一城一味 · 设计令牌
+   --------------------------------------------------------------------------
+   配色取自河南两件代表性器物的色彩关系：仰韶彩陶的赭红、汝窑的天青，
+   辅以麦黄与墨色。全部为自定义色值，不引用任何品牌色。
+   字体全部为 SIL Open Font License 授权的开源字体，见 README。
+   ========================================================================== */
+
+:root {
+  /* —— 底色与文字 —— */
+  --paper: #f7f2e7;
+  --paper-2: #fffdf8;
+  --paper-3: #efe7d7;
+  --ink: #241f1a;
+  --ink-2: #57504a;
+  --ink-3: #8b8378;
+  --line: #e6dcc8;
+  --line-2: #efe7d6;
+
+  /* —— 主色：彩陶赭红 —— */
+  --clay: #a8402e;
+  --clay-2: #c4664f;
+  --clay-soft: #f4e3dd;
+
+  /* —— 辅色：汝窑天青 —— */
+  --celadon: #6e918c;
+  --celadon-2: #9dbcb6;
+  --celadon-soft: #e2ece9;
+
+  /* —— 点缀：麦黄 / 钧紫 —— */
+  --ochre: #b9873c;
+  --ochre-soft: #f6ecd9;
+  --plum: #6b4763;
+  --plum-soft: #eee5ec;
+
+  /* —— 字体 —— */
+  /* 首选 Noto Serif/Sans SC（SIL OFL 1.1），逐级回退到系统开源或预装字体 */
+  --font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --font-sans: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+
+  /* —— 字号 —— */
+  --fs-display: 28px;
+  --fs-h1: 21px;
+  --fs-h2: 16.5px;
+  --fs-h3: 15px;
+  --fs-body: 14px;
+  --fs-sm: 12.5px;
+  --fs-xs: 11px;
+
+  /* —— 圆角与阴影 —— */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 16px;
+  --r-xl: 22px;
+  --sh-1: 0 1px 2px rgba(58, 42, 26, 0.04), 0 6px 18px rgba(58, 42, 26, 0.05);
+  --sh-2: 0 2px 6px rgba(58, 42, 26, 0.06), 0 12px 28px rgba(58, 42, 26, 0.08);
+
+  /* —— 间距 —— */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 28px;
+
+  --page-x: 18px;
+}

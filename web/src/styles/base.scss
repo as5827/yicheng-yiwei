@@ -1,0 +1,122 @@
+@use './tokens.scss';
+
+/* —— reset —— */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  color: var(--ink);
+  background: #e9e2d4;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* 滚动条：移动端观感，一律隐藏 */
+.scroll-y {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.scroll-y::-webkit-scrollbar {
+  display: none;
+}
+.scroll-x {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.scroll-x::-webkit-scrollbar {
+  display: none;
+}
+
+/* —— 常用排版 —— */
+.serif {
+  font-family: var(--font-serif);
+  font-weight: 600;
+}
+
+/* 章节标题：左侧一道赭红短竖线 */
+.sec {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0 var(--page-x);
+  margin: var(--sp-6) 0 var(--sp-3);
+}
+.sec__title {
+  position: relative;
+  padding-left: 12px;
+  font-family: var(--font-serif);
+  font-size: var(--fs-h2);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.sec__title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.42em;
+  width: 3px;
+  height: 0.82em;
+  border-radius: 2px;
+  background: var(--clay);
+}
+.sec__hint {
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+}
+
+/* 元信息文本 */
+.meta {
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+  letter-spacing: 0.01em;
+}
+
+/* 卡片 */
+.card {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-1);
+}
+
+/* 彩陶回纹分隔线：一段折线加小圆点，纯 CSS/SVG 绘制 */
+.rule {
+  height: 8px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='8' viewBox='0 0 24 8'><path d='M0 6 L6 2 L12 6 L18 2 L24 6' fill='none' stroke='%23c9b48f' stroke-width='1'/><circle cx='3' cy='4' r='0.9' fill='%23c9b48f'/></svg>");
+  background-repeat: repeat-x;
+  opacity: 0.75;
+}
+
+/* 页面容器 */
+.page {
+  padding-bottom: 18px;
+  min-height: 100%;
+}

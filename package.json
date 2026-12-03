@@ -1,0 +1,24 @@
+{
+  "name": "ycyw",
+  "private": true,
+  "version": "0.2.0",
+  "description": "一城一味 · 河南地域文化小程序 Demo（Vue 3 + NestJS + 检索式问答）",
+  "workspaces": [
+    "api",
+    "web"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c cyan,magenta \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "npm run dev --workspace @ycyw/api",
+    "dev:web": "npm run dev --workspace @ycyw/web",
+    "build": "npm run build --workspace @ycyw/api && npm run build --workspace @ycyw/web",
+    "start:api": "npm run start --workspace @ycyw/api",
+    "inline": "npm run inline --workspace @ycyw/web"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
