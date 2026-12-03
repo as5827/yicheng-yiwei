@@ -23,3 +23,7 @@ shots/
 Thumbs.db
 .idea/
 .vscode/
+
+# 本地起服务时的临时日志
+*.err
+
