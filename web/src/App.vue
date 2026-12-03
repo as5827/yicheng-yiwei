@@ -45,7 +45,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="stage">
+  <div class="stage" :class="{ 'stage--native': native }">
     <div class="device">
       <!-- 演示用状态栏，仅用于让浏览器里看起来像一台手机；
            真机（小程序 / H5）由系统提供，实现时删掉这一层即可 -->
@@ -82,6 +82,17 @@ onMounted(async () => {
 </template>
 
 <style scoped>
+.stage--native {
+  background: var(--paper);
+}
+.stage--native .device {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  border-radius: 0;
+  box-shadow: none;
+}
+
 .stage {
   min-height: 100%;
   display: grid;
